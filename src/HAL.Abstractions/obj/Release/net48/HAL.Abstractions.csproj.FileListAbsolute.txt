@@ -1,0 +1,32 @@
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\bin\Release\net48\HAL.Abstractions.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\bin\Release\net48\HAL.Abstractions.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\bin\Release\net48\HAL.Core.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\bin\Release\net48\HAL.Core.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.csproj.AssemblyReference.cache
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.GeneratedMSBuildEditorConfig.editorconfig
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.AssemblyInfoInputs.cache
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.AssemblyInfo.cs
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.csproj.CoreCompileInputs.cache
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abst.6A64DE6A.Up2Date
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Abstractions.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Abstractions.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Contracts.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Core.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Extensions.AccessControl.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Extensions.Attendance.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Core.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Kernel.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Contracts.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Extensions.AccessControl.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\bin\Release\net48\HAL.Extensions.Attendance.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abst.6A64DE6A.Up2Date
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Abstractions\obj\Release\net48\HAL.Abstractions.pdb

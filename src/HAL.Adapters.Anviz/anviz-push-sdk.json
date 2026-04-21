@@ -1,0 +1,123 @@
+{
+  "sdk": {
+    "name": "Anviz Push",
+    "version": "1.0",
+    "type": "TCP",
+    "protocol": "AnvizProtocol",
+    "defaultPort": 5010
+  },
+  "connection": {
+    "methods": {
+      "connect": {
+        "protocolMethod": "Connect",
+        "parameters": [
+          { "name": "ipAddress", "type": "string", "required": true },
+          { "name": "port", "type": "int", "default": 5010 },
+          { "name": "timeout", "type": "int", "default": 5000 }
+        ],
+        "returns": { "type": "connection", "successCondition": "connected == true" }
+      },
+      "disconnect": {
+        "protocolMethod": "Disconnect",
+        "parameters": []
+      },
+      "getInfo": {
+        "protocolMethod": "GetDeviceInfo",
+        "parameters": [],
+        "returns": { "type": "json" }
+      }
+    }
+  },
+  "users": {
+    "methods": {
+      "getAll": {
+        "protocolMethod": "GetAllUsers",
+        "parameters": [],
+        "returns": { "type": "json" }
+      },
+      "add": {
+        "protocolMethod": "AddUser",
+        "parameters": [
+          { "name": "userData", "type": "json", "required": true }
+        ],
+        "returns": { "type": "json", "successCondition": "success == true" }
+      },
+      "delete": {
+        "protocolMethod": "DeleteUser",
+        "parameters": [
+          { "name": "userId", "type": "string", "required": true }
+        ],
+        "returns": { "type": "json", "successCondition": "success == true" }
+      },
+      "count": {
+        "protocolMethod": "GetUserCount",
+        "parameters": [],
+        "returns": { "type": "int" }
+      }
+    }
+  },
+  "attendance": {
+    "methods": {
+      "getLogs": {
+        "protocolMethod": "GetAttendanceLogs",
+        "parameters": [
+          { "name": "startTime", "type": "datetime", "default": null },
+          { "name": "endTime", "type": "datetime", "default": null }
+        ],
+        "returns": { "type": "json" }
+      },
+      "clearLogs": {
+        "protocolMethod": "ClearAttendanceLogs",
+        "parameters": [],
+        "dangerous": true,
+        "returns": { "type": "json", "successCondition": "success == true" }
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "protocolMethod": "SetDeviceTime",
+        "parameters": [
+          { "name": "timestamp", "type": "long", "default": "current" }
+        ],
+        "returns": { "type": "json", "successCondition": "success == true" }
+      },
+      "getTime": {
+        "protocolMethod": "GetDeviceTime",
+        "parameters": [],
+        "returns": { "type": "long" }
+      },
+      "reboot": {
+        "protocolMethod": "RebootDevice",
+        "parameters": [],
+        "dangerous": true,
+        "returns": { "type": "json", "successCondition": "success == true" }
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "EnableRealTimeEvent",
+      "disableMethod": "DisableRealTimeEvent",
+      "callbacks": {
+        "onAttendance": {
+          "eventType": "AttendanceEvent",
+          "mapping": {
+            "UserId": { "field": "userId", "type": "string" },
+            "VerifyMode": { "field": "verifyMode", "type": "int" },
+            "State": { "field": "status", "type": "int" },
+            "Timestamp": { "field": "timestamp", "type": "datetime" }
+          }
+        },
+        "onCard": {
+          "eventType": "CardEvent",
+          "mapping": {
+            "CardNumber": { "field": "cardNo", "type": "string" },
+            "Timestamp": { "field": "timestamp", "type": "datetime" }
+          }
+        }
+      }
+    }
+  }
+}

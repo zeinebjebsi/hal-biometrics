@@ -1,0 +1,5 @@
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\publish\TestHikvisionSDK.exe
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\publish\TestHikvisionSDK.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\publish\TestHikvisionSDK.deps.json
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\publish\TestHikvisionSDK.runtimeconfig.json
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\publish\TestHikvisionSDK.pdb

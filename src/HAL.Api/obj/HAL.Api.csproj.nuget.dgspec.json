@@ -1,0 +1,899 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Api\\HAL.Api.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj",
+        "projectName": "HAL.Abstractions",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Anviz\\HAL.Adapters.Anviz.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Anviz\\HAL.Adapters.Anviz.csproj",
+        "projectName": "HAL.Adapters.Anviz",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Anviz\\HAL.Adapters.Anviz.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Anviz\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Hikvision\\HAL.Adapters.Hikvision.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Hikvision\\HAL.Adapters.Hikvision.csproj",
+        "projectName": "HAL.Adapters.Hikvision",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Hikvision\\HAL.Adapters.Hikvision.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Hikvision\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "dependencies": {
+            "System.Net.Http": {
+              "target": "Package",
+              "version": "[4.3.4, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj",
+        "projectName": "HAL.Adapters.SupremaV2",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.ZKTeco\\HAL.Adapters.ZKTeco.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.ZKTeco\\HAL.Adapters.ZKTeco.csproj",
+        "projectName": "HAL.Adapters.ZKTeco",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.ZKTeco\\HAL.Adapters.ZKTeco.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.ZKTeco\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Api\\HAL.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Api\\HAL.Api.csproj",
+        "projectName": "HAL.Api",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Api\\HAL.Api.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Api\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Anviz\\HAL.Adapters.Anviz.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Anviz\\HAL.Adapters.Anviz.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Hikvision\\HAL.Adapters.Hikvision.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.Hikvision\\HAL.Adapters.Hikvision.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.ZKTeco\\HAL.Adapters.ZKTeco.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.ZKTeco\\HAL.Adapters.ZKTeco.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.DependencyInjection\\HAL.DependencyInjection.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.DependencyInjection\\HAL.DependencyInjection.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.AspNet.SignalR": {
+              "target": "Package",
+              "version": "[2.4.3, )"
+            },
+            "Microsoft.AspNet.WebApi": {
+              "target": "Package",
+              "version": "[5.3.0, )"
+            },
+            "Microsoft.AspNet.WebApi.Cors": {
+              "target": "Package",
+              "version": "[5.3.0, )"
+            },
+            "Microsoft.AspNet.WebApi.Owin": {
+              "target": "Package",
+              "version": "[5.3.0, )"
+            },
+            "Microsoft.Owin.Cors": {
+              "target": "Package",
+              "version": "[4.2.2, )"
+            },
+            "Microsoft.Owin.Host.SystemWeb": {
+              "target": "Package",
+              "version": "[4.2.2, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            },
+            "Swashbuckle": {
+              "target": "Package",
+              "version": "[5.6.0, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[6.35.0, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj",
+        "projectName": "HAL.Configuration",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj",
+        "projectName": "HAL.Contracts",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj",
+        "projectName": "HAL.Core",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.AccessControl\\HAL.Extensions.AccessControl.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.AccessControl\\HAL.Extensions.AccessControl.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.Attendance\\HAL.Extensions.Attendance.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.Attendance\\HAL.Extensions.Attendance.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.DependencyInjection\\HAL.DependencyInjection.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.DependencyInjection\\HAL.DependencyInjection.csproj",
+        "projectName": "HAL.DependencyInjection",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.DependencyInjection\\HAL.DependencyInjection.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.DependencyInjection\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Discovery\\HAL.Discovery.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Discovery\\HAL.Discovery.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Discovery\\HAL.Discovery.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Discovery\\HAL.Discovery.csproj",
+        "projectName": "HAL.Discovery",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Discovery\\HAL.Discovery.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Discovery\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[2.1.0, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.AccessControl\\HAL.Extensions.AccessControl.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.AccessControl\\HAL.Extensions.AccessControl.csproj",
+        "projectName": "HAL.Extensions.AccessControl",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.AccessControl\\HAL.Extensions.AccessControl.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.AccessControl\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.Attendance\\HAL.Extensions.Attendance.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.Attendance\\HAL.Extensions.Attendance.csproj",
+        "projectName": "HAL.Extensions.Attendance",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.Attendance\\HAL.Extensions.Attendance.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Extensions.Attendance\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj",
+        "projectName": "HAL.Kernel",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj",
+        "projectName": "HAL.Runtime",
+        "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\HAL.Runtime.csproj",
+        "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Runtime\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "targetAlias": "net48",
+            "projectReferences": {
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Abstractions\\HAL.Abstractions.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Configuration\\HAL.Configuration.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+              },
+              "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+                "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Contracts</RootNamespace>
+    <AssemblyName>HAL.Contracts</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Description>Contract interfaces for the Hardware Abstraction Layer</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+  </ItemGroup>
+
+</Project>

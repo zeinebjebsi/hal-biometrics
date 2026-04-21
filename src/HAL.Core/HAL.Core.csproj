@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Core</RootNamespace>
+    <AssemblyName>HAL.Core</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+    <ProjectReference Include="..\HAL.Extensions.Attendance\HAL.Extensions.Attendance.csproj" />
+    <ProjectReference Include="..\HAL.Extensions.AccessControl\HAL.Extensions.AccessControl.csproj" />
+  </ItemGroup>
+
+</Project>

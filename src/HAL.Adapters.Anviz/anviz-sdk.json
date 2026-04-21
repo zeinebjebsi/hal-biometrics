@@ -1,0 +1,282 @@
+{
+  "sdk": {
+    "name": "Anviz",
+    "version": "1.0",
+    "nativeLibrary": "tc-b_new_sdk.dll",
+    "nativeLibraryPath": "sdk/Anviz",
+    "callingConvention": "StdCall",
+    "characterSet": "Ansi"
+  },
+  "connection": {
+    "connectionString": {
+      "format": "protocol=TCP,ipaddress={ip},port={port}",
+      "parameters": [
+        { "name": "ip", "type": "string", "required": true },
+        { "name": "port", "type": "int", "default": 5010 }
+      ]
+    },
+    "methods": {
+      "connect": {
+        "nativeFunction": "Connect",
+        "parameters": [
+          { "name": "ipAddress", "nativeParam": "ip", "type": "string" },
+          { "name": "port", "nativeParam": "port", "type": "int", "default": 5010 },
+          { "name": "timeout", "nativeParam": "timeout", "type": "int", "default": 5000 }
+        ],
+        "returns": { "type": "IntPtr", "successCondition": "!= IntPtr.Zero", "handle": true }
+      },
+      "disconnect": {
+        "nativeFunction": "Disconnect",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "getInfo": {
+        "nativeFunction": "GetDeviceInfo",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "buffer", "nativeParam": "buffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 4096 }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      }
+    }
+  },
+  "users": {
+    "tableName": "user",
+    "fieldMappings": {
+      "Id": { "nativeField": "UserId", "type": "string" },
+      "Name": { "nativeField": "UserName", "type": "string" },
+      "CardNumber": { "nativeField": "CardNo", "type": "string" },
+      "Privilege": { "nativeField": "Privilege", "type": "int" },
+      "Password": { "nativeField": "Passwd", "type": "string" },
+      "Enabled": { "nativeField": "Enabled", "type": "bool" }
+    },
+    "methods": {
+      "getAll": {
+        "nativeFunction": "GetAllUsers",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "buffer", "nativeParam": "buffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 65536 }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "add": {
+        "nativeFunction": "AddUser",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "userData", "nativeParam": "userData", "type": "IntPtr" },
+          { "name": "dataSize", "nativeParam": "dataSize", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "delete": {
+        "nativeFunction": "DeleteUser",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "userId", "nativeParam": "userId", "type": "string" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "count": {
+        "nativeFunction": "GetUserCount",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      }
+    }
+  },
+  "attendance": {
+    "tableName": "attendance",
+    "fieldMappings": {
+      "UserId": { "nativeField": "UserId", "type": "string" },
+      "Timestamp": { "nativeField": "LogTime", "type": "datetime" },
+      "VerifyMode": { "nativeField": "VerifyMode", "type": "int" },
+      "State": { "nativeField": "Status", "type": "int" }
+    },
+    "methods": {
+      "getLogs": {
+        "nativeFunction": "GetAttendanceLogs",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "startTime", "nativeParam": "startTime", "type": "datetime" },
+          { "name": "endTime", "nativeParam": "endTime", "type": "datetime" },
+          { "name": "buffer", "nativeParam": "buffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 65536 }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "clearLogs": {
+        "nativeFunction": "ClearAttendanceLogs",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" },
+        "dangerous": true
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "nativeFunction": "SetDeviceTime",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "timestamp", "nativeParam": "timestamp", "type": "long" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "getTime": {
+        "nativeFunction": "GetDeviceTime",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" }
+        ],
+        "returns": { "type": "long" }
+      },
+      "reboot": {
+        "nativeFunction": "RebootDevice",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" },
+        "dangerous": true
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "EnableRealTimeEvent",
+      "disableMethod": "DisableRealTimeEvent",
+      "callbacks": {
+        "onAttendance": {
+          "nativeCallback": "RealTimeEventCallback",
+          "eventType": "AttendanceEvent",
+          "mapping": {
+            "UserId": { "nativeField": "UserId", "type": "string" },
+            "VerifyMode": { "nativeField": "VerifyMode", "type": "int" },
+            "State": { "nativeField": "Status", "type": "int" },
+            "Timestamp": { "nativeField": "LogTime", "type": "datetime" }
+          }
+        }
+      }
+    }
+  },
+  "nativeFunctions": {
+    "Connect": {
+      "entryPoint": "Connect",
+      "returnType": "IntPtr",
+      "parameters": [
+        { "name": "ip", "type": "string", "marshalAs": "LPStr" },
+        { "name": "port", "type": "int" },
+        { "name": "timeout", "type": "int" }
+      ]
+    },
+    "Disconnect": {
+      "entryPoint": "Disconnect",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "GetDeviceInfo": {
+      "entryPoint": "GetDeviceInfo",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "buffer", "type": "IntPtr", "direction": "Out" },
+        { "name": "bufferSize", "type": "int" }
+      ]
+    },
+    "GetAllUsers": {
+      "entryPoint": "GetAllUsers",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "buffer", "type": "IntPtr", "direction": "Out" },
+        { "name": "bufferSize", "type": "int" }
+      ]
+    },
+    "AddUser": {
+      "entryPoint": "AddUser",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "userData", "type": "IntPtr" },
+        { "name": "dataSize", "type": "int" }
+      ]
+    },
+    "DeleteUser": {
+      "entryPoint": "DeleteUser",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "userId", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "GetUserCount": {
+      "entryPoint": "GetUserCount",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "GetAttendanceLogs": {
+      "entryPoint": "GetAttendanceLogs",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "startTime", "type": "long" },
+        { "name": "endTime", "type": "long" },
+        { "name": "buffer", "type": "IntPtr", "direction": "Out" },
+        { "name": "bufferSize", "type": "int" }
+      ]
+    },
+    "ClearAttendanceLogs": {
+      "entryPoint": "ClearAttendanceLogs",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "SetDeviceTime": {
+      "entryPoint": "SetDeviceTime",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "timestamp", "type": "long" }
+      ]
+    },
+    "GetDeviceTime": {
+      "entryPoint": "GetDeviceTime",
+      "returnType": "long",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "RebootDevice": {
+      "entryPoint": "RebootDevice",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "EnableRealTimeEvent": {
+      "entryPoint": "EnableRealTimeEvent",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "callback", "type": "IntPtr" }
+      ]
+    },
+    "DisableRealTimeEvent": {
+      "entryPoint": "DisableRealTimeEvent",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    }
+  }
+}

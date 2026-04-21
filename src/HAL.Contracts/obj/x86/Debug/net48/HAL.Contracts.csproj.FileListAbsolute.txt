@@ -1,0 +1,12 @@
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\bin\x86\Debug\net48\HAL.Contracts.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\bin\x86\Debug\net48\HAL.Contracts.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\bin\x86\Debug\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\bin\x86\Debug\net48\HAL.Kernel.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Cont.812353BD.Up2Date
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Contracts\obj\x86\Debug\net48\HAL.Contracts.pdb

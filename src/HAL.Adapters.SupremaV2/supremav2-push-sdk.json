@@ -1,0 +1,252 @@
+{
+  "sdk": {
+    "name": "Suprema BioStar 2 Push",
+    "version": "2.0",
+    "type": "HTTP",
+    "protocol": "REST",
+    "defaultPort": 51211,
+    "apiVersion": "v2"
+  },
+  "connection": {
+    "methods": {
+      "connect": {
+        "httpMethod": "POST",
+        "endpoint": "/api/login",
+        "authentication": "Form",
+        "contentType": "application/x-www-form-urlencoded",
+        "parameters": [
+          { "name": "ipAddress", "type": "string", "required": true },
+          { "name": "port", "type": "int", "default": 51211 },
+          { "name": "username", "type": "string", "default": "admin" },
+          { "name": "password", "type": "string", "required": true }
+        ],
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "disconnect": {
+        "httpMethod": "POST",
+        "endpoint": "/api/logout",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      },
+      "getInfo": {
+        "httpMethod": "GET",
+        "endpoint": "/api/devices",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      }
+    }
+  },
+  "users": {
+    "methods": {
+      "getAll": {
+        "httpMethod": "GET",
+        "endpoint": "/api/users",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      },
+      "add": {
+        "httpMethod": "POST",
+        "endpoint": "/api/users",
+        "authentication": "Session",
+        "contentType": "application/json",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "update": {
+        "httpMethod": "PUT",
+        "endpoint": "/api/users/{userId}",
+        "authentication": "Session",
+        "contentType": "application/json",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "delete": {
+        "httpMethod": "DELETE",
+        "endpoint": "/api/users/{userId}",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "count": {
+        "httpMethod": "GET",
+        "endpoint": "/api/users/count",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      }
+    }
+  },
+  "attendance": {
+    "methods": {
+      "getLogs": {
+        "httpMethod": "GET",
+        "endpoint": "/api/event_logs",
+        "authentication": "Session",
+        "queryParameters": [
+          { "name": "start_datetime", "type": "datetime" },
+          { "name": "end_datetime", "type": "datetime" },
+          { "name": "limit", "type": "int", "default": 100 }
+        ],
+        "returns": { "type": "json" }
+      },
+      "clearLogs": {
+        "httpMethod": "DELETE",
+        "endpoint": "/api/event_logs",
+        "authentication": "Session",
+        "dangerous": true,
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      }
+    }
+  },
+  "doors": {
+    "methods": {
+      "open": {
+        "httpMethod": "POST",
+        "endpoint": "/api/doors/{doorId}/open",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "close": {
+        "httpMethod": "POST",
+        "endpoint": "/api/doors/{doorId}/close",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "lock": {
+        "httpMethod": "POST",
+        "endpoint": "/api/doors/{doorId}/lock",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "unlock": {
+        "httpMethod": "POST",
+        "endpoint": "/api/doors/{doorId}/unlock",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "getStatus": {
+        "httpMethod": "GET",
+        "endpoint": "/api/doors/{doorId}/status",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      }
+    }
+  },
+  "biometrics": {
+    "methods": {
+      "getFingerprint": {
+        "httpMethod": "GET",
+        "endpoint": "/api/users/{userId}/fingerprint",
+        "authentication": "Session",
+        "returns": { "type": "binary" }
+      },
+      "setFingerprint": {
+        "httpMethod": "POST",
+        "endpoint": "/api/users/{userId}/fingerprint",
+        "authentication": "Session",
+        "contentType": "application/octet-stream",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "deleteFingerprint": {
+        "httpMethod": "DELETE",
+        "endpoint": "/api/users/{userId}/fingerprint",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "getFace": {
+        "httpMethod": "GET",
+        "endpoint": "/api/users/{userId}/face",
+        "authentication": "Session",
+        "returns": { "type": "binary" }
+      },
+      "setFace": {
+        "httpMethod": "POST",
+        "endpoint": "/api/users/{userId}/face",
+        "authentication": "Session",
+        "contentType": "multipart/form-data",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "deleteFace": {
+        "httpMethod": "DELETE",
+        "endpoint": "/api/users/{userId}/face",
+        "authentication": "Session",
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "httpMethod": "PUT",
+        "endpoint": "/api/devices/{deviceId}/time",
+        "authentication": "Session",
+        "contentType": "application/json",
+        "body": { "time": "{currentTime}" },
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "getTime": {
+        "httpMethod": "GET",
+        "endpoint": "/api/devices/{deviceId}/time",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      },
+      "reboot": {
+        "httpMethod": "POST",
+        "endpoint": "/api/devices/{deviceId}/reboot",
+        "authentication": "Session",
+        "dangerous": true,
+        "returns": { "type": "json", "successCondition": "statusCode == 200" }
+      },
+      "getStatus": {
+        "httpMethod": "GET",
+        "endpoint": "/api/devices/{deviceId}/status",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      },
+      "getCapabilities": {
+        "httpMethod": "GET",
+        "endpoint": "/api/devices/{deviceId}/capabilities",
+        "authentication": "Session",
+        "returns": { "type": "json" }
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "subscribe",
+      "disableMethod": "unsubscribe",
+      "endpoints": {
+        "subscribe": "/api/monitoring/subscribe",
+        "unsubscribe": "/api/monitoring/unsubscribe",
+        "websocket": "/ws/events"
+      },
+      "callbacks": {
+        "onAccessControl": {
+          "eventType": "ACCESS_LOG",
+          "mapping": {
+            "UserId": { "field": "user_id", "type": "string" },
+            "DeviceId": { "field": "device_id", "type": "string" },
+            "DoorId": { "field": "door_id", "type": "int" },
+            "Status": { "field": "status", "type": "int" },
+            "VerifyMode": { "field": "auth_mode", "type": "int" },
+            "Timestamp": { "field": "datetime", "type": "datetime" }
+          }
+        },
+        "onAlarm": {
+          "eventType": "ALARM",
+          "mapping": {
+            "AlarmType": { "field": "alarm_type", "type": "int" },
+            "DeviceId": { "field": "device_id", "type": "string" },
+            "Description": { "field": "description", "type": "string" },
+            "Timestamp": { "field": "datetime", "type": "datetime" }
+          }
+        },
+        "onDoor": {
+          "eventType": "DOOR_STATUS",
+          "mapping": {
+            "DoorId": { "field": "door_id", "type": "int" },
+            "Status": { "field": "status", "type": "int" },
+            "DeviceId": { "field": "device_id", "type": "string" },
+            "Timestamp": { "field": "datetime", "type": "datetime" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Api</RootNamespace>
+    <AssemblyName>HAL.Api</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNet.WebApi" Version="5.3.0" />
+    <PackageReference Include="Microsoft.AspNet.WebApi.Cors" Version="5.3.0" />
+    <PackageReference Include="Microsoft.AspNet.WebApi.Owin" Version="5.3.0" />
+    <PackageReference Include="Microsoft.AspNet.SignalR" Version="2.4.3" />
+    <PackageReference Include="Microsoft.Owin.Host.SystemWeb" Version="4.2.2" />
+    <PackageReference Include="Microsoft.Owin.Cors" Version="4.2.2" />
+    <PackageReference Include="Swashbuckle" Version="5.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.35.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Abstractions\HAL.Abstractions.csproj" />
+    <ProjectReference Include="..\HAL.Core\HAL.Core.csproj" />
+    <ProjectReference Include="..\HAL.DependencyInjection\HAL.DependencyInjection.csproj" />
+    <ProjectReference Include="..\HAL.Runtime\HAL.Runtime.csproj" />
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+    <ProjectReference Include="..\HAL.Adapters.Hikvision\HAL.Adapters.Hikvision.csproj" />
+    <ProjectReference Include="..\HAL.Adapters.ZKTeco\HAL.Adapters.ZKTeco.csproj" />
+    <ProjectReference Include="..\HAL.Adapters.Anviz\HAL.Adapters.Anviz.csproj" />
+    <ProjectReference Include="..\HAL.Adapters.SupremaV2\HAL.Adapters.SupremaV2.csproj" />
+  </ItemGroup>
+
+</Project>

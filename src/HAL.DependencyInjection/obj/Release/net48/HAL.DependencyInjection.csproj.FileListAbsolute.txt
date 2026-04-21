@@ -1,0 +1,66 @@
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.DependencyInjection.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.DependencyInjection.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Extensions.DependencyInjection.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\Newtonsoft.Json.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\System.Buffers.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\System.Memory.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\System.Numerics.Vectors.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\System.Runtime.CompilerServices.Unsafe.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\System.Threading.Tasks.Extensions.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Abstractions.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Configuration.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Core.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Runtime.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Abstractions.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Configuration.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Core.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\bin\Release\net48\HAL.Runtime.pdb
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.csproj.AssemblyReference.cache
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.GeneratedMSBuildEditorConfig.editorconfig
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.AssemblyInfoInputs.cache
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.AssemblyInfo.cs
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.csproj.CoreCompileInputs.cache
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.Depe.7CCACC79.Up2Date
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.dll
+C:\Work\HAL\Hardware abstraction layer\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.DependencyInjection.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.DependencyInjection.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\Newtonsoft.Json.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\System.Buffers.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\System.Memory.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\System.Numerics.Vectors.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\System.Threading.Tasks.Extensions.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Abstractions.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Configuration.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Contracts.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Core.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Discovery.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Extensions.AccessControl.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Extensions.Attendance.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Runtime.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Abstractions.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Configuration.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Contracts.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Core.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Discovery.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Runtime.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Extensions.AccessControl.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Extensions.Attendance.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\bin\Release\net48\HAL.Kernel.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.Depe.7CCACC79.Up2Date
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.DependencyInjection\obj\Release\net48\HAL.DependencyInjection.pdb

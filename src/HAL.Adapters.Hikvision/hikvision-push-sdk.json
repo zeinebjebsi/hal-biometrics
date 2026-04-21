@@ -1,0 +1,242 @@
+{
+  "sdk": {
+    "name": "Hikvision Push",
+    "version": "6.1",
+    "type": "HTTP",
+    "protocol": "ISAPI",
+    "defaultPort": 80
+  },
+  "connection": {
+    "methods": {
+      "connect": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/System/deviceInfo",
+        "authentication": "Basic",
+        "parameters": [
+          { "name": "ipAddress", "type": "string", "required": true },
+          { "name": "port", "type": "int", "default": 80 },
+          { "name": "username", "type": "string", "default": "admin" },
+          { "name": "password", "type": "string", "required": true }
+        ],
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "disconnect": {
+        "description": "HTTP connections are stateless, no explicit disconnect needed"
+      },
+      "getInfo": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/System/deviceInfo",
+        "authentication": "Basic",
+        "returns": { "type": "xml" }
+      }
+    }
+  },
+  "users": {
+    "methods": {
+      "getAll": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/AccessControl/UserInfo/Search",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><UserInfoSearch><searchID>1</searchID><searchResultPosition>0</searchResultPosition><maxResults>100</maxResults></UserInfoSearch>",
+        "returns": { "type": "xml" }
+      },
+      "add": {
+        "httpMethod": "POST",
+        "endpoint": "/ISAPI/AccessControl/UserInfo/Record",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "delete": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/AccessControl/UserInfo/Delete",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><UserInfoDelCond><EmployeeNoList><employeeNo>{userId}</employeeNo></EmployeeNoList></UserInfoDelCond>",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "count": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/AccessControl/UserInfo/Count",
+        "authentication": "Basic",
+        "returns": { "type": "xml" }
+      }
+    }
+  },
+  "attendance": {
+    "methods": {
+      "getLogs": {
+        "httpMethod": "POST",
+        "endpoint": "/ISAPI/AccessControl/AcsEvent",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><AcsEventCond><searchID>1</searchID><searchResultPosition>0</searchResultPosition><maxResults>100</maxResults><major>0</major><minor>0</minor><startTime>{startTime}</startTime><endTime>{endTime}</endTime></AcsEventCond>",
+        "returns": { "type": "xml" }
+      },
+      "clearLogs": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/AccessControl/AcsEvent/Delete",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "dangerous": true,
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      }
+    }
+  },
+  "doors": {
+    "methods": {
+      "open": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/AccessControl/RemoteControl/door/{doorId}",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><RemoteControl><doorNo>{doorId}</doorNo><cmd>open</cmd></RemoteControl>",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "close": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/AccessControl/RemoteControl/door/{doorId}",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><RemoteControl><doorNo>{doorId}</doorNo><cmd>close</cmd></RemoteControl>",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "lock": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/AccessControl/RemoteControl/door/{doorId}",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><RemoteControl><doorNo>{doorId}</doorNo><cmd>lock</cmd></RemoteControl>",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "unlock": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/AccessControl/RemoteControl/door/{doorId}",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><RemoteControl><doorNo>{doorId}</doorNo><cmd>unlock</cmd></RemoteControl>",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "getStatus": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/AccessControl/DoorStatus",
+        "authentication": "Basic",
+        "returns": { "type": "xml" }
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/System/time",
+        "authentication": "Basic",
+        "contentType": "application/xml",
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Time><timeMode>manual</timeMode><localTime>{currentTime}</localTime></Time>",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "getTime": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/System/time",
+        "authentication": "Basic",
+        "returns": { "type": "xml" }
+      },
+      "reboot": {
+        "httpMethod": "PUT",
+        "endpoint": "/ISAPI/System/reboot",
+        "authentication": "Basic",
+        "dangerous": true,
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "getCapabilities": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/System/capabilities",
+        "authentication": "Basic",
+        "returns": { "type": "xml" }
+      },
+      "getStatus": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/System/status",
+        "authentication": "Basic",
+        "returns": { "type": "xml" }
+      }
+    }
+  },
+  "biometrics": {
+    "methods": {
+      "getFingerprint": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/AccessControl/Fingerprint/{userId}",
+        "authentication": "Basic",
+        "returns": { "type": "binary" }
+      },
+      "setFingerprint": {
+        "httpMethod": "POST",
+        "endpoint": "/ISAPI/AccessControl/Fingerprint",
+        "authentication": "Basic",
+        "contentType": "application/octet-stream",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "deleteFingerprint": {
+        "httpMethod": "DELETE",
+        "endpoint": "/ISAPI/AccessControl/Fingerprint/{userId}",
+        "authentication": "Basic",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      },
+      "getFace": {
+        "httpMethod": "GET",
+        "endpoint": "/ISAPI/Intelligent/FDLib/FDSearch",
+        "authentication": "Basic",
+        "returns": { "type": "binary" }
+      },
+      "setFace": {
+        "httpMethod": "POST",
+        "endpoint": "/ISAPI/Intelligent/FDLib/FDSet",
+        "authentication": "Basic",
+        "contentType": "multipart/form-data",
+        "returns": { "type": "xml", "successCondition": "statusCode == 200" }
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "subscribe",
+      "disableMethod": "unsubscribe",
+      "endpoints": {
+        "subscribe": "/ISAPI/Event/notification/subscribe",
+        "unsubscribe": "/ISAPI/Event/notification/unsubscribe",
+        "heartbeat": "/ISAPI/Event/notification/heartbeat"
+      },
+      "callbacks": {
+        "onAccessControl": {
+          "eventType": "AccessControllerEvent",
+          "mapping": {
+            "UserId": { "field": "employeeNo", "type": "string" },
+            "CardNumber": { "field": "cardNo", "type": "string" },
+            "DoorId": { "field": "doorNo", "type": "int" },
+            "Status": { "field": "status", "type": "int" },
+            "VerifyMode": { "field": "verifyMode", "type": "int" },
+            "Timestamp": { "field": "time", "type": "datetime" }
+          }
+        },
+        "onAlarm": {
+          "eventType": "AlarmEvent",
+          "mapping": {
+            "AlarmType": { "field": "alarmType", "type": "int" },
+            "Channel": { "field": "channel", "type": "int" },
+            "Description": { "field": "description", "type": "string" }
+          }
+        },
+        "onDoor": {
+          "eventType": "DoorStatusEvent",
+          "mapping": {
+            "DoorId": { "field": "doorNo", "type": "int" },
+            "Status": { "field": "status", "type": "int" },
+            "Timestamp": { "field": "time", "type": "datetime" }
+          }
+        }
+      }
+    }
+  }
+}

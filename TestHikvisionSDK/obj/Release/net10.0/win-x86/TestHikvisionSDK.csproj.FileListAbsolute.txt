@@ -1,0 +1,14 @@
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\TestHikvisionSDK.exe
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\TestHikvisionSDK.deps.json
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\TestHikvisionSDK.runtimeconfig.json
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\TestHikvisionSDK.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\bin\Release\net10.0\win-x86\TestHikvisionSDK.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\refint\TestHikvisionSDK.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\TestHikvisionSDK.genruntimeconfig.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\TestHikvisionSDK\obj\Release\net10.0\win-x86\ref\TestHikvisionSDK.dll

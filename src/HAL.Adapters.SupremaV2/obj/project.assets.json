@@ -1,0 +1,163 @@
+{
+  "version": 3,
+  "targets": {
+    ".NETFramework,Version=v4.8": {
+      "HAL.Contracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "dependencies": {
+          "HAL.Kernel": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/HAL.Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HAL.Contracts.dll": {}
+        }
+      },
+      "HAL.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "dependencies": {
+          "HAL.Extensions.AccessControl": "1.0.0",
+          "HAL.Extensions.Attendance": "1.0.0",
+          "HAL.Kernel": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/HAL.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HAL.Core.dll": {}
+        }
+      },
+      "HAL.Extensions.AccessControl/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "dependencies": {
+          "HAL.Contracts": "1.0.0",
+          "HAL.Kernel": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/HAL.Extensions.AccessControl.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HAL.Extensions.AccessControl.dll": {}
+        }
+      },
+      "HAL.Extensions.Attendance/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "dependencies": {
+          "HAL.Contracts": "1.0.0",
+          "HAL.Kernel": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/HAL.Extensions.Attendance.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HAL.Extensions.Attendance.dll": {}
+        }
+      },
+      "HAL.Kernel/1.0.0": {
+        "type": "project",
+        "framework": ".NETFramework,Version=v4.8",
+        "compile": {
+          "bin/placeholder/HAL.Kernel.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/HAL.Kernel.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "HAL.Contracts/1.0.0": {
+      "type": "project",
+      "path": "../HAL.Contracts/HAL.Contracts.csproj",
+      "msbuildProject": "../HAL.Contracts/HAL.Contracts.csproj"
+    },
+    "HAL.Core/1.0.0": {
+      "type": "project",
+      "path": "../HAL.Core/HAL.Core.csproj",
+      "msbuildProject": "../HAL.Core/HAL.Core.csproj"
+    },
+    "HAL.Extensions.AccessControl/1.0.0": {
+      "type": "project",
+      "path": "../HAL.Extensions.AccessControl/HAL.Extensions.AccessControl.csproj",
+      "msbuildProject": "../HAL.Extensions.AccessControl/HAL.Extensions.AccessControl.csproj"
+    },
+    "HAL.Extensions.Attendance/1.0.0": {
+      "type": "project",
+      "path": "../HAL.Extensions.Attendance/HAL.Extensions.Attendance.csproj",
+      "msbuildProject": "../HAL.Extensions.Attendance/HAL.Extensions.Attendance.csproj"
+    },
+    "HAL.Kernel/1.0.0": {
+      "type": "project",
+      "path": "../HAL.Kernel/HAL.Kernel.csproj",
+      "msbuildProject": "../HAL.Kernel/HAL.Kernel.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    ".NETFramework,Version=v4.8": [
+      "HAL.Contracts >= 1.0.0",
+      "HAL.Core >= 1.0.0",
+      "HAL.Kernel >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\LENOVO\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj",
+      "projectName": "HAL.Adapters.SupremaV2",
+      "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\HAL.Adapters.SupremaV2.csproj",
+      "packagesPath": "C:\\Users\\LENOVO\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Adapters.SupremaV2\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\LENOVO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net48"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net48": {
+          "targetAlias": "net48",
+          "projectReferences": {
+            "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj": {
+              "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Contracts\\HAL.Contracts.csproj"
+            },
+            "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj": {
+              "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Core\\HAL.Core.csproj"
+            },
+            "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj": {
+              "projectPath": "C:\\Users\\LENOVO\\Desktop\\halservice\\hal-service\\src\\HAL.Kernel\\HAL.Kernel.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "10.0.100"
+    },
+    "frameworks": {
+      "net48": {
+        "targetAlias": "net48",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102\\RuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\bin\x86\Debug\net48\HAL.Extensions.AccessControl.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\bin\x86\Debug\net48\HAL.Extensions.AccessControl.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\bin\x86\Debug\net48\HAL.Contracts.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\bin\x86\Debug\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\bin\x86\Debug\net48\HAL.Kernel.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\bin\x86\Debug\net48\HAL.Contracts.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Exte.93A56661.Up2Date
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.AccessControl\obj\x86\Debug\net48\HAL.Extensions.AccessControl.pdb

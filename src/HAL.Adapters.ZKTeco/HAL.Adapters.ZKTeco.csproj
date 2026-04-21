@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Adapters.ZKTeco</RootNamespace>
+    <AssemblyName>HAL.Adapters.ZKTeco</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Configuration\HAL.Configuration.csproj" />
+    <ProjectReference Include="..\HAL.Contracts\HAL.Contracts.csproj" />
+    <ProjectReference Include="..\HAL.Core\HAL.Core.csproj" />
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+    <ProjectReference Include="..\HAL.Runtime\HAL.Runtime.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,550 @@
+{
+  "sdk": {
+    "name": "ZKTeco Push",
+    "version": "6.0",
+    "type": "COM",
+    "progId": "zkemkeeper.ZKEM",
+    "machineNumber": 1
+  },
+  "connection": {
+    "methods": {
+      "connect": {
+        "comMethod": "Connect_Net",
+        "parameters": [
+          { "name": "ipAddress", "comParam": "IPAdd1", "type": "string" },
+          { "name": "port", "comParam": "Port", "type": "int", "default": 4370 }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "setPassword": {
+        "comMethod": "SetCommPassword",
+        "parameters": [
+          { "name": "password", "comParam": "CommKey", "type": "int" }
+        ]
+      },
+      "disconnect": {
+        "comMethod": "Disconnect",
+        "parameters": []
+      },
+      "getInfo": {
+        "multiple": [
+          {
+            "comMethod": "GetSerialNumber",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "serialNumber", "type": "string", "direction": "Out" }
+            ],
+            "mapping": { "property": "SerialNumber", "fromParam": "serialNumber" }
+          },
+          {
+            "comMethod": "GetDeviceMAC",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "mac", "type": "string", "direction": "Out" }
+            ],
+            "mapping": { "property": "MacAddress", "fromParam": "mac" }
+          },
+          {
+            "comMethod": "GetFirmwareVersion",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "firmware", "type": "string", "direction": "Out" }
+            ],
+            "mapping": { "property": "FirmwareVersion", "fromParam": "firmware" }
+          },
+          {
+            "comMethod": "GetProductCode",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "productCode", "type": "string", "direction": "Out" }
+            ],
+            "mapping": { "property": "Model", "fromParam": "productCode" }
+          }
+        ]
+      }
+    }
+  },
+  "users": {
+    "statusCode": 1,
+    "methods": {
+      "count": {
+        "comMethod": "GetDeviceStatus",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "statusCode", "type": "int", "fixedValue": 1 },
+          { "name": "value", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "value" }
+      },
+      "getAll": {
+        "sequence": [
+          {
+            "comMethod": "EnableDevice",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "enabled", "type": "bool", "fixedValue": false }
+            ]
+          },
+          {
+            "comMethod": "ReadAllUserID",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+            ]
+          }
+        ],
+        "iterator": {
+          "comMethod": "SSR_GetAllUserInfo",
+          "parameters": [
+            { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+            { "name": "enrollNumber", "type": "StringBuilder", "direction": "Out" },
+            { "name": "name", "type": "StringBuilder", "direction": "Out" },
+            { "name": "password", "type": "StringBuilder", "direction": "Out" },
+            { "name": "privilege", "type": "int", "direction": "Ref" },
+            { "name": "enabled", "type": "bool", "direction": "Ref" }
+          ],
+          "mapping": {
+            "Id": { "nativeField": "enrollNumber", "type": "string" },
+            "Name": { "nativeField": "name", "type": "string" },
+            "Privilege": { "nativeField": "privilege", "type": "int" },
+            "Enabled": { "nativeField": "enabled", "type": "bool" }
+          }
+        },
+        "finally": {
+          "comMethod": "EnableDevice",
+          "parameters": [
+            { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+            { "name": "enabled", "type": "bool", "fixedValue": true }
+          ]
+        }
+      },
+      "add": {
+        "comMethod": "SSR_SetUserInfo",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "comParam": "dwEnrollNumber", "type": "string" },
+          { "name": "name", "comParam": "Name", "type": "string" },
+          { "name": "password", "comParam": "Password", "type": "string", "default": "" },
+          { "name": "privilege", "comParam": "Privilege", "type": "int", "default": 0 },
+          { "name": "enabled", "comParam": "Enabled", "type": "bool", "default": true }
+        ]
+      },
+      "delete": {
+        "comMethod": "SSR_DeleteEnrollData",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "comParam": "dwEnrollNumber", "type": "string" },
+          { "name": "backupNumber", "comParam": "dwBackupNumber", "type": "int", "fixedValue": 12 }
+        ]
+      },
+      "get": {
+        "comMethod": "SSR_GetUserInfo",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "comParam": "dwEnrollNumber", "type": "string" },
+          { "name": "name", "type": "StringBuilder", "direction": "Out" },
+          { "name": "password", "type": "StringBuilder", "direction": "Out" },
+          { "name": "privilege", "type": "int", "direction": "Ref" },
+          { "name": "enabled", "type": "bool", "direction": "Ref" }
+        ],
+        "mapping": {
+          "Id": { "nativeField": "userId", "type": "string" },
+          "Name": { "nativeField": "name", "type": "string" },
+          "Privilege": { "nativeField": "privilege", "type": "int" },
+          "Enabled": { "nativeField": "enabled", "type": "bool" }
+        }
+      },
+      "getCard": {
+        "comMethod": "GetStrCardNumber",
+        "parameters": [
+          { "name": "cardNumber", "type": "string", "direction": "Out" }
+        ],
+        "returns": { "type": "string", "fromParam": "cardNumber" }
+      },
+      "setCard": {
+        "comMethod": "SetStrCardNumber",
+        "parameters": [
+          { "name": "cardNumber", "type": "string" }
+        ]
+      }
+    }
+  },
+  "attendance": {
+    "statusCode": 6,
+    "methods": {
+      "count": {
+        "comMethod": "GetDeviceStatus",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "statusCode", "type": "int", "fixedValue": 6 },
+          { "name": "value", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "value" }
+      },
+      "getAll": {
+        "sequence": [
+          {
+            "comMethod": "EnableDevice",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "enabled", "type": "bool", "fixedValue": false }
+            ]
+          },
+          {
+            "comMethod": "ReadGeneralLogData",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+            ]
+          }
+        ],
+        "iterator": {
+          "comMethod": "SSR_GetGeneralLogData",
+          "parameters": [
+            { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+            { "name": "enrollNumber", "type": "StringBuilder", "direction": "Out" },
+            { "name": "verifyMode", "type": "int", "direction": "Ref" },
+            { "name": "inOutMode", "type": "int", "direction": "Ref" },
+            { "name": "year", "type": "int", "direction": "Ref" },
+            { "name": "month", "type": "int", "direction": "Ref" },
+            { "name": "day", "type": "int", "direction": "Ref" },
+            { "name": "hour", "type": "int", "direction": "Ref" },
+            { "name": "minute", "type": "int", "direction": "Ref" },
+            { "name": "second", "type": "int", "direction": "Ref" },
+            { "name": "workCode", "type": "int", "direction": "Ref" }
+          ],
+          "mapping": {
+            "UserId": { "nativeField": "enrollNumber", "type": "string" },
+            "VerifyMode": { "nativeField": "verifyMode", "type": "int" },
+            "State": { "nativeField": "inOutMode", "type": "int" },
+            "Timestamp": { "nativeField": "year,month,day,hour,minute,second", "type": "DateTime", "converter": "DateTimeComposite" }
+          }
+        },
+        "finally": {
+          "comMethod": "EnableDevice",
+          "parameters": [
+            { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+            { "name": "enabled", "type": "bool", "fixedValue": true }
+          ]
+        }
+      },
+      "clearLogs": {
+        "comMethod": "ClearGLog",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+        ],
+        "dangerous": true,
+        "description": "Clears all attendance logs - data cannot be recovered"
+      },
+      "getNew": {
+        "sequence": [
+          {
+            "comMethod": "EnableDevice",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+              { "name": "enabled", "type": "bool", "fixedValue": false }
+            ]
+          },
+          {
+            "comMethod": "ReadNewGLogData",
+            "parameters": [
+              { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+            ]
+          }
+        ],
+        "iterator": {
+          "comMethod": "SSR_GetGeneralLogData",
+          "parameters": [
+            { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+            { "name": "enrollNumber", "type": "StringBuilder", "direction": "Out" },
+            { "name": "verifyMode", "type": "int", "direction": "Ref" },
+            { "name": "inOutMode", "type": "int", "direction": "Ref" },
+            { "name": "year", "type": "int", "direction": "Ref" },
+            { "name": "month", "type": "int", "direction": "Ref" },
+            { "name": "day", "type": "int", "direction": "Ref" },
+            { "name": "hour", "type": "int", "direction": "Ref" },
+            { "name": "minute", "type": "int", "direction": "Ref" },
+            { "name": "second", "type": "int", "direction": "Ref" },
+            { "name": "workCode", "type": "int", "direction": "Ref" }
+          ],
+          "mapping": {
+            "UserId": { "nativeField": "enrollNumber", "type": "string" },
+            "VerifyMode": { "nativeField": "verifyMode", "type": "int" },
+            "State": { "nativeField": "inOutMode", "type": "int" },
+            "Timestamp": { "nativeField": "year,month,day,hour,minute,second", "type": "DateTime", "converter": "DateTimeComposite" }
+          }
+        },
+        "finally": {
+          "comMethod": "EnableDevice",
+          "parameters": [
+            { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+            { "name": "enabled", "type": "bool", "fixedValue": true }
+          ]
+        },
+        "description": "Gets only new (unread) attendance logs since last read"
+      }
+    }
+  },
+  "cards": {
+    "methods": {
+      "getCardNumber": {
+        "comMethod": "GetStrCardNumber",
+        "parameters": [
+          { "name": "cardNumber", "type": "string", "direction": "Out" }
+        ],
+        "returns": { "type": "string", "fromParam": "cardNumber" },
+        "description": "Gets the card number from the last card read"
+      },
+      "setCardNumber": {
+        "comMethod": "SetStrCardNumber",
+        "parameters": [
+          { "name": "cardNumber", "type": "string" }
+        ],
+        "description": "Sets a card number for a user"
+      }
+    }
+  },
+  "biometrics": {
+    "methods": {
+      "getFingerprintTemplate": {
+        "comMethod": "SSR_GetUserTmpStr",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "type": "string" },
+          { "name": "fingerIndex", "type": "int" },
+          { "name": "template", "type": "string", "direction": "Out" },
+          { "name": "length", "type": "int", "direction": "Out" }
+        ],
+        "returns": { "type": "bytes", "fromParam": "template", "converter": "Base64ToBytes" }
+      },
+      "setFingerprintTemplate": {
+        "comMethod": "SSR_SetUserTmpStr",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "type": "string" },
+          { "name": "fingerIndex", "type": "int" },
+          { "name": "template", "type": "string", "converter": "BytesToBase64" }
+        ]
+      },
+      "getFaceTemplate": {
+        "comMethod": "GetUserFaceStr",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "type": "string" },
+          { "name": "faceIndex", "type": "int", "fixedValue": 50 },
+          { "name": "template", "type": "string", "direction": "Ref" },
+          { "name": "length", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "bytes", "fromParam": "template", "converter": "Base64ToBytes" }
+      },
+      "setFaceTemplate": {
+        "comMethod": "SetUserFaceStr",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "type": "string" },
+          { "name": "faceIndex", "type": "int", "fixedValue": 50 },
+          { "name": "template", "type": "string", "converter": "BytesToBase64" },
+          { "name": "length", "type": "int" }
+        ]
+      },
+      "deleteFingerprint": {
+        "comMethod": "SSR_DelUserTmpExt",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "type": "string" },
+          { "name": "fingerIndex", "type": "int" }
+        ],
+        "description": "Deletes a specific fingerprint template for a user"
+      },
+      "deleteAllFingerprints": {
+        "comMethod": "SSR_DeleteEnrollDataExt",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "userId", "type": "string" },
+          { "name": "backupNumber", "type": "int", "fixedValue": 11 }
+        ],
+        "description": "Deletes all fingerprint templates for a user (backupNumber 11 = all fingerprints)"
+      },
+      "cancelEnrollment": {
+        "comMethod": "CancelOperation",
+        "parameters": [],
+        "description": "Cancels ongoing enrollment operation"
+      }
+    }
+  },
+  "statistics": {
+    "methods": {
+      "userCount": {
+        "comMethod": "GetDeviceStatus",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "statusCode", "type": "int", "fixedValue": 1 },
+          { "name": "value", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "value" }
+      },
+      "fingerprintCount": {
+        "comMethod": "GetDeviceStatus",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "statusCode", "type": "int", "fixedValue": 2 },
+          { "name": "value", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "value" }
+      },
+      "logCount": {
+        "comMethod": "GetDeviceStatus",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "statusCode", "type": "int", "fixedValue": 6 },
+          { "name": "value", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "value" }
+      },
+      "faceCount": {
+        "comMethod": "GetDeviceStatus",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "statusCode", "type": "int", "fixedValue": 21 },
+          { "name": "value", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "value" }
+      }
+    }
+  },
+  "doors": {
+    "methods": {
+      "open": {
+        "comMethod": "ACUnlock",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "delay", "comParam": "Delay", "type": "int", "default": 5 }
+        ]
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "comMethod": "SetDeviceTime",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+        ]
+      },
+      "getTime": {
+        "comMethod": "GetDeviceTime",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "year", "type": "int", "direction": "Ref" },
+          { "name": "month", "type": "int", "direction": "Ref" },
+          { "name": "day", "type": "int", "direction": "Ref" },
+          { "name": "hour", "type": "int", "direction": "Ref" },
+          { "name": "minute", "type": "int", "direction": "Ref" },
+          { "name": "second", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "DateTime", "converter": "DateTimeComposite", "fromParams": "year,month,day,hour,minute,second" }
+      },
+      "setTime": {
+        "comMethod": "SetDeviceTime2",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "year", "type": "int" },
+          { "name": "month", "type": "int" },
+          { "name": "day", "type": "int" },
+          { "name": "hour", "type": "int" },
+          { "name": "minute", "type": "int" },
+          { "name": "second", "type": "int" }
+        ]
+      },
+      "getDeviceIP": {
+        "comMethod": "GetDeviceIP",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "ip", "type": "string", "direction": "Out" }
+        ],
+        "returns": { "type": "string", "fromParam": "ip" }
+      },
+      "enableDevice": {
+        "comMethod": "EnableDevice",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "enabled", "type": "bool" }
+        ]
+      },
+      "refreshData": {
+        "comMethod": "RefreshData",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+        ]
+      },
+      "getPlatform": {
+        "comMethod": "GetPlatform",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 },
+          { "name": "platform", "type": "string", "direction": "Out" }
+        ],
+        "returns": { "type": "string", "fromParam": "platform" }
+      },
+      "getVendor": {
+        "comMethod": "GetVendor",
+        "parameters": [
+          { "name": "vendor", "type": "string", "direction": "Ref" }
+        ],
+        "returns": { "type": "string", "fromParam": "vendor" }
+      },
+      "getLastError": {
+        "comMethod": "GetLastError",
+        "parameters": [
+          { "name": "errorCode", "type": "int", "direction": "Ref" }
+        ],
+        "returns": { "type": "int", "fromParam": "errorCode" }
+      },
+      "reboot": {
+        "comMethod": "RestartDevice",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+        ],
+        "dangerous": true,
+        "description": "Restarts the device - connection will be lost"
+      },
+      "powerOff": {
+        "comMethod": "PowerOffDevice",
+        "parameters": [
+          { "name": "machineNumber", "type": "int", "fixedValue": 1 }
+        ],
+        "dangerous": true,
+        "description": "Powers off the device - requires physical power cycle to restore"
+      },
+      "getSdkVersion": {
+        "comMethod": "QueryState",
+        "parameters": [
+          { "name": "returnValue", "type": "string", "direction": "Out" }
+        ],
+        "returns": { "type": "string", "fromParam": "returnValue" },
+        "description": "Gets the SDK version or device state"
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "RegEvent",
+      "eventMask": 65535,
+      "callbacks": {
+        "onAttendance": {
+          "comEvent": "OnAttTransactionEx",
+          "mapping": {
+            "UserId": { "nativeField": "sEnrollNumber", "type": "string" },
+            "IsInValid": { "nativeField": "IsInValid", "type": "int" },
+            "State": { "nativeField": "AttState", "type": "int" },
+            "VerifyMode": { "nativeField": "VerifyMethod", "type": "int" }
+          }
+        },
+        "onDoor": {
+          "comEvent": "OnDoor",
+          "mapping": {
+            "EventType": { "nativeField": "EventType", "type": "int" },
+            "DoorId": { "nativeField": "DoorID", "type": "int" }
+          }
+        }
+      }
+    }
+  }
+}

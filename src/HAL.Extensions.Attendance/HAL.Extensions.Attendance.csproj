@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Extensions.Attendance</RootNamespace>
+    <AssemblyName>HAL.Extensions.Attendance</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Description>Time Attendance domain extension for the Hardware Abstraction Layer</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+    <ProjectReference Include="..\HAL.Contracts\HAL.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

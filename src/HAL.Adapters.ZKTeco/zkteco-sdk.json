@@ -1,0 +1,297 @@
+{
+  "sdk": {
+    "name": "ZKTeco",
+    "version": "2.0",
+    "nativeLibrary": "plcommpro.dll",
+    "callingConvention": "StdCall",
+    "characterSet": "Ansi"
+  },
+  "connection": {
+    "connectionString": {
+      "format": "protocol=TCP,ipaddress={ip},port={port}",
+      "parameters": [
+        { "name": "ip", "type": "string", "required": true },
+        { "name": "port", "type": "int", "default": 4370 }
+      ]
+    },
+    "methods": {
+      "connect": {
+        "nativeFunction": "Connect",
+        "parameters": [
+          { "name": "connectionString", "nativeParam": "parameters", "type": "string" }
+        ],
+        "returns": { "type": "IntPtr", "successCondition": "!= IntPtr.Zero" }
+      },
+      "disconnect": {
+        "nativeFunction": "Disconnect",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" }
+        ]
+      },
+      "getInfo": {
+        "nativeFunction": "GetDeviceParam",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "buffer", "nativeParam": "buffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 4096 },
+          { "name": "paramNames", "nativeParam": "paramNames", "type": "string", "fixedValue": "~SerialNumber,MAC,FirmwareVersion,ProductName" }
+        ],
+        "returns": { "type": "int", "successCondition": "> 0" }
+      }
+    }
+  },
+  "users": {
+    "tableName": "user",
+    "fieldMappings": {
+      "Id": { "nativeField": "Pin", "type": "string" },
+      "Name": { "nativeField": "Name", "type": "string" },
+      "CardNumber": { "nativeField": "CardNo", "type": "string" },
+      "Privilege": { "nativeField": "Privilege", "type": "int" },
+      "Pin": { "nativeField": "Password", "type": "string" }
+    },
+    "methods": {
+      "getAll": {
+        "nativeFunction": "GetDeviceData",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "buffer", "nativeParam": "buffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 0 },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "user" },
+          { "name": "fieldNames", "nativeParam": "fieldNames", "type": "string", "fixedValue": "CardNo,Pin,Name,Privilege,Password" },
+          { "name": "filter", "nativeParam": "filter", "type": "string", "default": "" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "add": {
+        "nativeFunction": "SetDeviceData",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "user" },
+          { "name": "data", "nativeParam": "data", "type": "string" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "delete": {
+        "nativeFunction": "DeleteDeviceData",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "user" },
+          { "name": "filter", "nativeParam": "filter", "type": "string" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "count": {
+        "nativeFunction": "GetDeviceDataCount",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "user" },
+          { "name": "filter", "nativeParam": "filter", "type": "string", "default": "" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      }
+    }
+  },
+  "attendance": {
+    "tableName": "transaction",
+    "fieldMappings": {
+      "UserId": { "nativeField": "Pin", "type": "string" },
+      "Timestamp": { "nativeField": "Time_second", "type": "long", "converter": "UnixTimestamp" },
+      "VerifyMode": { "nativeField": "Verified", "type": "int" },
+      "State": { "nativeField": "Status", "type": "int" }
+    },
+    "methods": {
+      "getLogs": {
+        "nativeFunction": "GetDeviceData",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "buffer", "nativeParam": "buffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 0 },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "transaction" },
+          { "name": "fieldNames", "nativeParam": "fieldNames", "type": "string", "fixedValue": "CardNo,Pin,Verified,Time_second,Status" },
+          { "name": "filter", "nativeParam": "filter", "type": "string", "default": "" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "clearLogs": {
+        "nativeFunction": "DeleteDeviceData",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "transaction" },
+          { "name": "filter", "nativeParam": "filter", "type": "string", "default": "" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "count": {
+        "nativeFunction": "GetDeviceDataCount",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "tableName", "nativeParam": "tableName", "type": "string", "fixedValue": "transaction" },
+          { "name": "filter", "nativeParam": "filter", "type": "string", "default": "" },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      }
+    }
+  },
+  "doors": {
+    "methods": {
+      "open": {
+        "nativeFunction": "ControlDevice",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "operationId", "nativeParam": "operationId", "type": "int", "fixedValue": 1 },
+          { "name": "doorId", "nativeParam": "param1", "type": "int" },
+          { "name": "state", "nativeParam": "param2", "type": "int", "fixedValue": 1 },
+          { "name": "delay", "nativeParam": "param3", "type": "int", "default": 5 },
+          { "name": "param4", "nativeParam": "param4", "type": "int", "fixedValue": 0 },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "lock": {
+        "nativeFunction": "ControlDevice",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "operationId", "nativeParam": "operationId", "type": "int", "fixedValue": 5 },
+          { "name": "doorId", "nativeParam": "param1", "type": "int" },
+          { "name": "param2", "nativeParam": "param2", "type": "int", "fixedValue": 0 },
+          { "name": "param3", "nativeParam": "param3", "type": "int", "fixedValue": 0 },
+          { "name": "param4", "nativeParam": "param4", "type": "int", "fixedValue": 0 },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      },
+      "unlock": {
+        "nativeFunction": "ControlDevice",
+        "parameters": [
+          { "name": "handle", "nativeParam": "handle", "type": "IntPtr" },
+          { "name": "operationId", "nativeParam": "operationId", "type": "int", "fixedValue": 6 },
+          { "name": "doorId", "nativeParam": "param1", "type": "int" },
+          { "name": "param2", "nativeParam": "param2", "type": "int", "fixedValue": 0 },
+          { "name": "param3", "nativeParam": "param3", "type": "int", "fixedValue": 0 },
+          { "name": "param4", "nativeParam": "param4", "type": "int", "fixedValue": 0 },
+          { "name": "options", "nativeParam": "options", "type": "string", "default": "" }
+        ]
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "StartRTLog",
+      "disableMethod": "StopRTLog",
+      "callbacks": {
+        "onAttendance": {
+          "nativeCallback": "RealTimeEventCallback",
+          "eventType": "AttendanceEvent",
+          "mapping": {
+            "UserId": { "nativeField": "Pin", "type": "string" },
+            "VerifyMode": { "nativeField": "Verified", "type": "int" },
+            "State": { "nativeField": "Status", "type": "int" },
+            "DoorId": { "nativeField": "Door", "type": "int" }
+          }
+        },
+        "onDoor": {
+          "nativeCallback": "RealTimeEventCallback",
+          "eventType": "DoorEvent",
+          "mapping": {
+            "DoorId": { "nativeField": "Door", "type": "int" },
+            "CurrentState": { "nativeField": "Status", "type": "int" }
+          }
+        }
+      }
+    }
+  },
+  "nativeFunctions": {
+    "Connect": {
+      "entryPoint": "Connect",
+      "returnType": "IntPtr",
+      "parameters": [
+        { "name": "parameters", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "Disconnect": {
+      "entryPoint": "Disconnect",
+      "returnType": "void",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "GetDeviceData": {
+      "entryPoint": "GetDeviceData",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "buffer", "type": "IntPtr", "direction": "Ref" },
+        { "name": "bufferSize", "type": "int" },
+        { "name": "tableName", "type": "string", "marshalAs": "LPStr" },
+        { "name": "fieldNames", "type": "string", "marshalAs": "LPStr" },
+        { "name": "filter", "type": "string", "marshalAs": "LPStr" },
+        { "name": "options", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "SetDeviceData": {
+      "entryPoint": "SetDeviceData",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "tableName", "type": "string", "marshalAs": "LPStr" },
+        { "name": "data", "type": "string", "marshalAs": "LPStr" },
+        { "name": "options", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "DeleteDeviceData": {
+      "entryPoint": "DeleteDeviceData",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "tableName", "type": "string", "marshalAs": "LPStr" },
+        { "name": "filter", "type": "string", "marshalAs": "LPStr" },
+        { "name": "options", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "GetDeviceDataCount": {
+      "entryPoint": "GetDeviceDataCount",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "tableName", "type": "string", "marshalAs": "LPStr" },
+        { "name": "filter", "type": "string", "marshalAs": "LPStr" },
+        { "name": "options", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "ControlDevice": {
+      "entryPoint": "ControlDevice",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "operationId", "type": "int" },
+        { "name": "param1", "type": "int" },
+        { "name": "param2", "type": "int" },
+        { "name": "param3", "type": "int" },
+        { "name": "param4", "type": "int" },
+        { "name": "options", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "GetDeviceParam": {
+      "entryPoint": "GetDeviceParam",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" },
+        { "name": "buffer", "type": "IntPtr", "direction": "Ref" },
+        { "name": "bufferSize", "type": "int" },
+        { "name": "paramNames", "type": "string", "marshalAs": "LPStr" }
+      ]
+    },
+    "StartRTLog": {
+      "entryPoint": "StartRTLog",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    },
+    "StopRTLog": {
+      "entryPoint": "StopRTLog",
+      "returnType": "int",
+      "parameters": [
+        { "name": "handle", "type": "IntPtr" }
+      ]
+    }
+  }
+}

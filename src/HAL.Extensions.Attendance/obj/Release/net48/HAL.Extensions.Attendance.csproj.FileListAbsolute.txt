@@ -1,0 +1,14 @@
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\bin\Release\net48\HAL.Extensions.Attendance.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\bin\Release\net48\HAL.Extensions.Attendance.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\bin\Release\net48\HAL.Contracts.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\bin\Release\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\bin\Release\net48\HAL.Kernel.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\bin\Release\net48\HAL.Contracts.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Exte.4DAE073C.Up2Date
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Extensions.Attendance\obj\Release\net48\HAL.Extensions.Attendance.pdb

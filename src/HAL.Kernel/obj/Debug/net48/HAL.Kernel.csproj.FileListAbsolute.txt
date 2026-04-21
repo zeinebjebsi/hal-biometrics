@@ -1,0 +1,9 @@
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\bin\Debug\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\bin\Debug\net48\HAL.Kernel.pdb
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.csproj.AssemblyReference.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.AssemblyInfo.cs
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.dll
+C:\Users\LENOVO\Desktop\halservice\hal-service\src\HAL.Kernel\obj\Debug\net48\HAL.Kernel.pdb

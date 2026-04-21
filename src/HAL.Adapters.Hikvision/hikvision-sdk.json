@@ -1,0 +1,424 @@
+{
+  "sdk": {
+    "name": "Hikvision",
+    "version": "6.1",
+    "nativeLibrary": "HCNetSDK.dll",
+    "nativeLibraryPath": "sdk/Hikvision",
+    "callingConvention": "StdCall",
+    "characterSet": "Ansi"
+  },
+  "connection": {
+    "connectionString": {
+      "format": "ip={ip},port={port}",
+      "parameters": [
+        { "name": "ip", "type": "string", "required": true },
+        { "name": "port", "type": "int", "default": 8000 }
+      ]
+    },
+    "methods": {
+      "init": {
+        "nativeFunction": "NET_DVR_Init",
+        "parameters": [],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "cleanup": {
+        "nativeFunction": "NET_DVR_Cleanup",
+        "parameters": []
+      },
+      "connect": {
+        "nativeFunction": "NET_DVR_Login_V30",
+        "parameters": [
+          { "name": "ipAddress", "nativeParam": "sDVRIP", "type": "string" },
+          { "name": "port", "nativeParam": "wDVRPort", "type": "int", "default": 8000 },
+          { "name": "username", "nativeParam": "sUserName", "type": "string" },
+          { "name": "password", "nativeParam": "sPassword", "type": "string" },
+          { "name": "deviceInfo", "nativeParam": "lpDeviceInfo", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0", "handle": true }
+      },
+      "disconnect": {
+        "nativeFunction": "NET_DVR_Logout",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "getLastError": {
+        "nativeFunction": "NET_DVR_GetLastError",
+        "parameters": [],
+        "returns": { "type": "int" }
+      },
+      "getErrorMsg": {
+        "nativeFunction": "NET_DVR_GetErrorMsg",
+        "parameters": [
+          { "name": "errorCode", "nativeParam": "pErrorNo", "type": "IntPtr", "direction": "Ref" }
+        ],
+        "returns": { "type": "string" }
+      },
+      "getInfo": {
+        "nativeFunction": "NET_DVR_GetDVRConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 1100 },
+          { "name": "channel", "nativeParam": "lChannel", "type": "int", "fixedValue": 0 },
+          { "name": "buffer", "nativeParam": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "dwOutBufferSize", "type": "int" },
+          { "name": "bytesReturned", "nativeParam": "lpBytesReturned", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      }
+    }
+  },
+  "users": {
+    "tableName": "ACS_USER",
+    "fieldMappings": {
+      "Id": { "nativeField": "dwEmployeeNo", "type": "int" },
+      "Name": { "nativeField": "sName", "type": "string" },
+      "CardNumber": { "nativeField": "sCardNo", "type": "string" },
+      "Privilege": { "nativeField": "dwUserType", "type": "int" },
+      "Pin": { "nativeField": "sPassword", "type": "string" },
+      "Enabled": { "nativeField": "byEnable", "type": "bool" }
+    },
+    "methods": {
+      "getAll": {
+        "nativeFunction": "NET_DVR_GetNextRemoteConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lHandle", "type": "int" },
+          { "name": "buffer", "nativeParam": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "dwOutBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "add": {
+        "nativeFunction": "NET_DVR_SetDVRConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2115 },
+          { "name": "channel", "nativeParam": "lChannel", "type": "int", "fixedValue": 0 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "delete": {
+        "nativeFunction": "NET_DVR_RemoteControl",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2116 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "count": {
+        "nativeFunction": "NET_DVR_GetDeviceConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2118 },
+          { "name": "channelCount", "nativeParam": "dwCount", "type": "int" },
+          { "name": "channels", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "channelSize", "nativeParam": "dwInBufferSize", "type": "int" },
+          { "name": "buffer", "nativeParam": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "dwOutBufferSize", "type": "int" },
+          { "name": "bytesReturned", "nativeParam": "lpBytesReturned", "type": "IntPtr", "direction": "Out" },
+          { "name": "status", "nativeParam": "lpStatusList", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      }
+    }
+  },
+  "attendance": {
+    "tableName": "ACS_CARD_RECORD",
+    "fieldMappings": {
+      "UserId": { "nativeField": "sCardNo", "type": "string" },
+      "Timestamp": { "nativeField": "struTime", "type": "DateTime", "converter": "NET_DVR_TIME" },
+      "VerifyMode": { "nativeField": "byVerifyMode", "type": "int" },
+      "State": { "nativeField": "byStatus", "type": "int" },
+      "DoorId": { "nativeField": "byDoorNo", "type": "int" }
+    },
+    "methods": {
+      "getLogs": {
+        "nativeFunction": "NET_DVR_StartRemoteConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2119 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" },
+          { "name": "callback", "nativeParam": "fRemoteConfigCallback", "type": "IntPtr", "default": 0 },
+          { "name": "userData", "nativeParam": "pUserData", "type": "IntPtr", "default": 0 }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      },
+      "clearLogs": {
+        "nativeFunction": "NET_DVR_RemoteControl",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2120 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true },
+        "dangerous": true
+      }
+    }
+  },
+  "doors": {
+    "methods": {
+      "open": {
+        "nativeFunction": "NET_DVR_RemoteControl",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2105 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "close": {
+        "nativeFunction": "NET_DVR_RemoteControl",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2106 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "lock": {
+        "nativeFunction": "NET_DVR_RemoteControl",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2107 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "unlock": {
+        "nativeFunction": "NET_DVR_RemoteControl",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2108 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      }
+    }
+  },
+  "accessControl": {
+    "methods": {
+      "getStatus": {
+        "nativeFunction": "NET_DVR_GetDeviceConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 2121 },
+          { "name": "channelCount", "nativeParam": "dwCount", "type": "int" },
+          { "name": "channels", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "channelSize", "nativeParam": "dwInBufferSize", "type": "int" },
+          { "name": "buffer", "nativeParam": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "dwOutBufferSize", "type": "int" },
+          { "name": "bytesReturned", "nativeParam": "lpBytesReturned", "type": "IntPtr", "direction": "Out" },
+          { "name": "status", "nativeParam": "lpStatusList", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "nativeFunction": "NET_DVR_SetDVRConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 101 },
+          { "name": "channel", "nativeParam": "lChannel", "type": "int", "fixedValue": 0 },
+          { "name": "buffer", "nativeParam": "lpInBuffer", "type": "IntPtr" },
+          { "name": "bufferSize", "nativeParam": "dwInBufferSize", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "getTime": {
+        "nativeFunction": "NET_DVR_GetDVRConfig",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" },
+          { "name": "command", "nativeParam": "dwCommand", "type": "int", "fixedValue": 100 },
+          { "name": "channel", "nativeParam": "lChannel", "type": "int", "fixedValue": 0 },
+          { "name": "buffer", "nativeParam": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "dwOutBufferSize", "type": "int" },
+          { "name": "bytesReturned", "nativeParam": "lpBytesReturned", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "bool", "successValue": true }
+      },
+      "reboot": {
+        "nativeFunction": "NET_DVR_RebootDVR",
+        "parameters": [
+          { "name": "handle", "nativeParam": "lUserID", "type": "int" }
+        ],
+        "returns": { "type": "bool", "successValue": true },
+        "dangerous": true,
+        "description": "Reboots the device - connection will be lost"
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "NET_DVR_SetDVRMessageCallback",
+      "disableMethod": "NET_DVR_SetDVRMessageCallback",
+      "callbacks": {
+        "onAccessControl": {
+          "nativeCallback": "MSGCallBack",
+          "eventType": "COMM_ALARM_ACS",
+          "mapping": {
+            "UserId": { "nativeField": "sCardNo", "type": "string" },
+            "CardNumber": { "nativeField": "sCardNo", "type": "string" },
+            "DoorId": { "nativeField": "byDoorNo", "type": "int" },
+            "Status": { "nativeField": "byStatus", "type": "int" },
+            "VerifyMode": { "nativeField": "byVerifyMode", "type": "int" }
+          }
+        },
+        "onAlarm": {
+          "nativeCallback": "MSGCallBack",
+          "eventType": "COMM_ALARM",
+          "mapping": {
+            "AlarmType": { "nativeField": "dwAlarmType", "type": "int" },
+            "Channel": { "nativeField": "dwChannel", "type": "int" }
+          }
+        }
+      }
+    }
+  },
+  "nativeFunctions": {
+    "NET_DVR_Init": {
+      "entryPoint": "NET_DVR_Init",
+      "returnType": "bool",
+      "parameters": []
+    },
+    "NET_DVR_Cleanup": {
+      "entryPoint": "NET_DVR_Cleanup",
+      "returnType": "bool",
+      "parameters": []
+    },
+    "NET_DVR_Login_V30": {
+      "entryPoint": "NET_DVR_Login_V30",
+      "returnType": "int",
+      "parameters": [
+        { "name": "sDVRIP", "type": "string", "marshalAs": "LPStr" },
+        { "name": "wDVRPort", "type": "short" },
+        { "name": "sUserName", "type": "string", "marshalAs": "LPStr" },
+        { "name": "sPassword", "type": "string", "marshalAs": "LPStr" },
+        { "name": "lpDeviceInfo", "type": "IntPtr", "direction": "Out" }
+      ]
+    },
+    "NET_DVR_Logout": {
+      "entryPoint": "NET_DVR_Logout",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lUserID", "type": "int" }
+      ]
+    },
+    "NET_DVR_GetLastError": {
+      "entryPoint": "NET_DVR_GetLastError",
+      "returnType": "int",
+      "parameters": []
+    },
+    "NET_DVR_GetErrorMsg": {
+      "entryPoint": "NET_DVR_GetErrorMsg",
+      "returnType": "string",
+      "parameters": [
+        { "name": "pErrorNo", "type": "IntPtr", "direction": "Ref" }
+      ]
+    },
+    "NET_DVR_GetDVRConfig": {
+      "entryPoint": "NET_DVR_GetDVRConfig",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lUserID", "type": "int" },
+        { "name": "dwCommand", "type": "int" },
+        { "name": "lChannel", "type": "int" },
+        { "name": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+        { "name": "dwOutBufferSize", "type": "int" },
+        { "name": "lpBytesReturned", "type": "IntPtr", "direction": "Out" }
+      ]
+    },
+    "NET_DVR_SetDVRConfig": {
+      "entryPoint": "NET_DVR_SetDVRConfig",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lUserID", "type": "int" },
+        { "name": "dwCommand", "type": "int" },
+        { "name": "lChannel", "type": "int" },
+        { "name": "lpInBuffer", "type": "IntPtr" },
+        { "name": "dwInBufferSize", "type": "int" }
+      ]
+    },
+    "NET_DVR_RemoteControl": {
+      "entryPoint": "NET_DVR_RemoteControl",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lUserID", "type": "int" },
+        { "name": "dwCommand", "type": "int" },
+        { "name": "lpInBuffer", "type": "IntPtr" },
+        { "name": "dwInBufferSize", "type": "int" }
+      ]
+    },
+    "NET_DVR_GetDeviceConfig": {
+      "entryPoint": "NET_DVR_GetDeviceConfig",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lUserID", "type": "int" },
+        { "name": "dwCommand", "type": "int" },
+        { "name": "dwCount", "type": "int" },
+        { "name": "lpInBuffer", "type": "IntPtr" },
+        { "name": "dwInBufferSize", "type": "int" },
+        { "name": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+        { "name": "dwOutBufferSize", "type": "int" },
+        { "name": "lpBytesReturned", "type": "IntPtr", "direction": "Out" },
+        { "name": "lpStatusList", "type": "IntPtr", "direction": "Out" }
+      ]
+    },
+    "NET_DVR_StartRemoteConfig": {
+      "entryPoint": "NET_DVR_StartRemoteConfig",
+      "returnType": "int",
+      "parameters": [
+        { "name": "lUserID", "type": "int" },
+        { "name": "dwCommand", "type": "int" },
+        { "name": "lpInBuffer", "type": "IntPtr" },
+        { "name": "dwInBufferSize", "type": "int" },
+        { "name": "fRemoteConfigCallback", "type": "IntPtr" },
+        { "name": "pUserData", "type": "IntPtr" }
+      ]
+    },
+    "NET_DVR_GetNextRemoteConfig": {
+      "entryPoint": "NET_DVR_GetNextRemoteConfig",
+      "returnType": "int",
+      "parameters": [
+        { "name": "lHandle", "type": "int" },
+        { "name": "lpOutBuffer", "type": "IntPtr", "direction": "Out" },
+        { "name": "dwOutBufferSize", "type": "int" }
+      ]
+    },
+    "NET_DVR_StopRemoteConfig": {
+      "entryPoint": "NET_DVR_StopRemoteConfig",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lHandle", "type": "int" }
+      ]
+    },
+    "NET_DVR_RebootDVR": {
+      "entryPoint": "NET_DVR_RebootDVR",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "lUserID", "type": "int" }
+      ]
+    },
+    "NET_DVR_SetDVRMessageCallback": {
+      "entryPoint": "NET_DVR_SetDVRMessageCallback",
+      "returnType": "bool",
+      "parameters": [
+        { "name": "fMessageCallback", "type": "IntPtr" },
+        { "name": "pUser", "type": "IntPtr" }
+      ]
+    }
+  }
+}

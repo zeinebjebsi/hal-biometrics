@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Abstractions</RootNamespace>
+    <AssemblyName>HAL.Abstractions</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Core\HAL.Core.csproj" />
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+    <ProjectReference Include="..\HAL.Contracts\HAL.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

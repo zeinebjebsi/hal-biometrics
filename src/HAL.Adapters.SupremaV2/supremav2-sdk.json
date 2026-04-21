@@ -1,0 +1,542 @@
+{
+  "sdk": {
+    "name": "Suprema BioStar 2",
+    "version": "2.0",
+    "nativeLibrary": "BS_SDK_V2.dll",
+    "nativeLibraryPath": "sdk/SupremaV2",
+    "callingConvention": "StdCall",
+    "characterSet": "Unicode"
+  },
+  "connection": {
+    "connectionString": {
+      "format": "protocol=TCP,ipaddress={ip},port={port},ssl={ssl}",
+      "parameters": [
+        { "name": "ip", "type": "string", "required": true },
+        { "name": "port", "type": "int", "default": 51212 },
+        { "name": "ssl", "type": "bool", "default": false }
+      ]
+    },
+    "methods": {
+      "init": {
+        "nativeFunction": "BS_InitSDK",
+        "parameters": [],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "connect": {
+        "nativeFunction": "BS_OpenDevice",
+        "parameters": [
+          { "name": "ipAddress", "nativeParam": "ipAddress", "type": "string" },
+          { "name": "port", "nativeParam": "port", "type": "int", "default": 51212 },
+          { "name": "useSSL", "nativeParam": "useSSL", "type": "bool", "default": false }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0", "handle": true }
+      },
+      "disconnect": {
+        "nativeFunction": "BS_CloseDevice",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "authenticate": {
+        "nativeFunction": "BS_Authenticate",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "username", "nativeParam": "username", "type": "string" },
+          { "name": "password", "nativeParam": "password", "type": "string" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "getInfo": {
+        "nativeFunction": "BS_GetDeviceInfo",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "buffer", "nativeParam": "deviceInfo", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 4096 }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      }
+    }
+  },
+  "users": {
+    "tableName": "BS_USER",
+    "fieldMappings": {
+      "Id": { "nativeField": "userID", "type": "string" },
+      "Name": { "nativeField": "name", "type": "string" },
+      "CardNumber": { "nativeField": "cardID", "type": "string" },
+      "Privilege": { "nativeField": "securityLevel", "type": "int" },
+      "Pin": { "nativeField": "pin", "type": "string" },
+      "Enabled": { "nativeField": "enabled", "type": "bool" }
+    },
+    "methods": {
+      "getAll": {
+        "nativeFunction": "BS_GetUsers",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "buffer", "nativeParam": "userData", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 131072 }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "add": {
+        "nativeFunction": "BS_EnrollUser",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userData", "nativeParam": "userData", "type": "IntPtr" },
+          { "name": "dataSize", "nativeParam": "dataSize", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "delete": {
+        "nativeFunction": "BS_DeleteUser",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userId", "nativeParam": "userID", "type": "string" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "count": {
+        "nativeFunction": "BS_GetUserCount",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      }
+    }
+  },
+  "attendance": {
+    "tableName": "BS_LOG",
+    "fieldMappings": {
+      "UserId": { "nativeField": "userID", "type": "string" },
+      "Timestamp": { "nativeField": "timestamp", "type": "datetime" },
+      "VerifyMode": { "nativeField": "authMode", "type": "int" },
+      "State": { "nativeField": "eventType", "type": "int" },
+      "DeviceId": { "nativeField": "deviceID", "type": "string" }
+    },
+    "methods": {
+      "getLogs": {
+        "nativeFunction": "BS_GetLogs",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "startTime", "nativeParam": "startTime", "type": "long" },
+          { "name": "endTime", "nativeParam": "endTime", "type": "long" },
+          { "name": "buffer", "nativeParam": "logData", "type": "IntPtr", "direction": "Out" },
+          { "name": "bufferSize", "nativeParam": "bufferSize", "type": "int", "default": 262144 }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "clearLogs": {
+        "nativeFunction": "BS_ClearLogs",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" },
+        "dangerous": true
+      },
+      "count": {
+        "nativeFunction": "BS_GetLogCount",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": ">= 0" }
+      }
+    }
+  },
+  "doors": {
+    "methods": {
+      "open": {
+        "nativeFunction": "BS_ReleaseDoor",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "doorId", "nativeParam": "doorID", "type": "int", "default": 0 }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "lock": {
+        "nativeFunction": "BS_LockDoor",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "doorId", "nativeParam": "doorID", "type": "int", "default": 0 }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "unlock": {
+        "nativeFunction": "BS_UnlockDoor",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "doorId", "nativeParam": "doorID", "type": "int", "default": 0 }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "getStatus": {
+        "nativeFunction": "BS_GetDoorStatus",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "doorId", "nativeParam": "doorID", "type": "int", "default": 0 },
+          { "name": "status", "nativeParam": "status", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      }
+    }
+  },
+  "biometrics": {
+    "methods": {
+      "getFingerprint": {
+        "nativeFunction": "BS_GetFingerprint",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userId", "nativeParam": "userID", "type": "string" },
+          { "name": "fingerIndex", "nativeParam": "fingerIndex", "type": "int" },
+          { "name": "template", "nativeParam": "templateData", "type": "IntPtr", "direction": "Out" },
+          { "name": "templateSize", "nativeParam": "templateSize", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "setFingerprint": {
+        "nativeFunction": "BS_EnrollFingerprint",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userId", "nativeParam": "userID", "type": "string" },
+          { "name": "fingerIndex", "nativeParam": "fingerIndex", "type": "int" },
+          { "name": "template", "nativeParam": "templateData", "type": "IntPtr" },
+          { "name": "templateSize", "nativeParam": "templateSize", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "deleteFingerprint": {
+        "nativeFunction": "BS_DeleteFingerprint",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userId", "nativeParam": "userID", "type": "string" },
+          { "name": "fingerIndex", "nativeParam": "fingerIndex", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "getFace": {
+        "nativeFunction": "BS_GetFace",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userId", "nativeParam": "userID", "type": "string" },
+          { "name": "faceIndex", "nativeParam": "faceIndex", "type": "int" },
+          { "name": "template", "nativeParam": "templateData", "type": "IntPtr", "direction": "Out" },
+          { "name": "templateSize", "nativeParam": "templateSize", "type": "IntPtr", "direction": "Out" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "setFace": {
+        "nativeFunction": "BS_EnrollFace",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "userId", "nativeParam": "userID", "type": "string" },
+          { "name": "faceIndex", "nativeParam": "faceIndex", "type": "int" },
+          { "name": "template", "nativeParam": "templateData", "type": "IntPtr" },
+          { "name": "templateSize", "nativeParam": "templateSize", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      }
+    }
+  },
+  "device": {
+    "methods": {
+      "syncTime": {
+        "nativeFunction": "BS_SetTime",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" },
+          { "name": "timestamp", "nativeParam": "timestamp", "type": "long" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" }
+      },
+      "getTime": {
+        "nativeFunction": "BS_GetTime",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "long" }
+      },
+      "reboot": {
+        "nativeFunction": "BS_RebootDevice",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" },
+        "dangerous": true
+      },
+      "factoryReset": {
+        "nativeFunction": "BS_FactoryReset",
+        "parameters": [
+          { "name": "handle", "nativeParam": "deviceHandle", "type": "int" }
+        ],
+        "returns": { "type": "int", "successCondition": "== 0" },
+        "dangerous": true
+      }
+    }
+  },
+  "events": {
+    "realtime": {
+      "enableMethod": "BS_EnableEvent",
+      "disableMethod": "BS_DisableEvent",
+      "callbacks": {
+        "onAccessControl": {
+          "nativeCallback": "BS_EventCallback",
+          "eventType": "BS_EVENT_ACCESS",
+          "mapping": {
+            "UserId": { "nativeField": "userID", "type": "string" },
+            "CardNumber": { "nativeField": "cardID", "type": "string" },
+            "DoorId": { "nativeField": "doorID", "type": "int" },
+            "Status": { "nativeField": "status", "type": "int" },
+            "VerifyMode": { "nativeField": "authMode", "type": "int" },
+            "Timestamp": { "nativeField": "timestamp", "type": "datetime" }
+          }
+        },
+        "onAlarm": {
+          "nativeCallback": "BS_EventCallback",
+          "eventType": "BS_EVENT_ALARM",
+          "mapping": {
+            "AlarmType": { "nativeField": "alarmType", "type": "int" },
+            "DeviceId": { "nativeField": "deviceID", "type": "string" },
+            "Timestamp": { "nativeField": "timestamp", "type": "datetime" }
+          }
+        },
+        "onDoor": {
+          "nativeCallback": "BS_EventCallback",
+          "eventType": "BS_EVENT_DOOR",
+          "mapping": {
+            "DoorId": { "nativeField": "doorID", "type": "int" },
+            "Status": { "nativeField": "status", "type": "int" },
+            "Timestamp": { "nativeField": "timestamp", "type": "datetime" }
+          }
+        }
+      }
+    }
+  },
+  "nativeFunctions": {
+    "BS_InitSDK": {
+      "entryPoint": "BS_InitSDK",
+      "returnType": "int",
+      "parameters": []
+    },
+    "BS_OpenDevice": {
+      "entryPoint": "BS_OpenDevice",
+      "returnType": "int",
+      "parameters": [
+        { "name": "ipAddress", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "port", "type": "int" },
+        { "name": "useSSL", "type": "bool" }
+      ]
+    },
+    "BS_CloseDevice": {
+      "entryPoint": "BS_CloseDevice",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_Authenticate": {
+      "entryPoint": "BS_Authenticate",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "username", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "password", "type": "string", "marshalAs": "LPWStr" }
+      ]
+    },
+    "BS_GetDeviceInfo": {
+      "entryPoint": "BS_GetDeviceInfo",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "deviceInfo", "type": "IntPtr", "direction": "Out" },
+        { "name": "bufferSize", "type": "int" }
+      ]
+    },
+    "BS_GetUsers": {
+      "entryPoint": "BS_GetUsers",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userData", "type": "IntPtr", "direction": "Out" },
+        { "name": "bufferSize", "type": "int" }
+      ]
+    },
+    "BS_EnrollUser": {
+      "entryPoint": "BS_EnrollUser",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userData", "type": "IntPtr" },
+        { "name": "dataSize", "type": "int" }
+      ]
+    },
+    "BS_DeleteUser": {
+      "entryPoint": "BS_DeleteUser",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userID", "type": "string", "marshalAs": "LPWStr" }
+      ]
+    },
+    "BS_GetUserCount": {
+      "entryPoint": "BS_GetUserCount",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_GetLogs": {
+      "entryPoint": "BS_GetLogs",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "startTime", "type": "long" },
+        { "name": "endTime", "type": "long" },
+        { "name": "logData", "type": "IntPtr", "direction": "Out" },
+        { "name": "bufferSize", "type": "int" }
+      ]
+    },
+    "BS_ClearLogs": {
+      "entryPoint": "BS_ClearLogs",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_GetLogCount": {
+      "entryPoint": "BS_GetLogCount",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_ReleaseDoor": {
+      "entryPoint": "BS_ReleaseDoor",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "doorID", "type": "int" }
+      ]
+    },
+    "BS_LockDoor": {
+      "entryPoint": "BS_LockDoor",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "doorID", "type": "int" }
+      ]
+    },
+    "BS_UnlockDoor": {
+      "entryPoint": "BS_UnlockDoor",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "doorID", "type": "int" }
+      ]
+    },
+    "BS_GetDoorStatus": {
+      "entryPoint": "BS_GetDoorStatus",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "doorID", "type": "int" },
+        { "name": "status", "type": "IntPtr", "direction": "Out" }
+      ]
+    },
+    "BS_GetFingerprint": {
+      "entryPoint": "BS_GetFingerprint",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userID", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "fingerIndex", "type": "int" },
+        { "name": "templateData", "type": "IntPtr", "direction": "Out" },
+        { "name": "templateSize", "type": "IntPtr", "direction": "Out" }
+      ]
+    },
+    "BS_EnrollFingerprint": {
+      "entryPoint": "BS_EnrollFingerprint",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userID", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "fingerIndex", "type": "int" },
+        { "name": "templateData", "type": "IntPtr" },
+        { "name": "templateSize", "type": "int" }
+      ]
+    },
+    "BS_DeleteFingerprint": {
+      "entryPoint": "BS_DeleteFingerprint",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userID", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "fingerIndex", "type": "int" }
+      ]
+    },
+    "BS_GetFace": {
+      "entryPoint": "BS_GetFace",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userID", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "faceIndex", "type": "int" },
+        { "name": "templateData", "type": "IntPtr", "direction": "Out" },
+        { "name": "templateSize", "type": "IntPtr", "direction": "Out" }
+      ]
+    },
+    "BS_EnrollFace": {
+      "entryPoint": "BS_EnrollFace",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "userID", "type": "string", "marshalAs": "LPWStr" },
+        { "name": "faceIndex", "type": "int" },
+        { "name": "templateData", "type": "IntPtr" },
+        { "name": "templateSize", "type": "int" }
+      ]
+    },
+    "BS_SetTime": {
+      "entryPoint": "BS_SetTime",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "timestamp", "type": "long" }
+      ]
+    },
+    "BS_GetTime": {
+      "entryPoint": "BS_GetTime",
+      "returnType": "long",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_RebootDevice": {
+      "entryPoint": "BS_RebootDevice",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_FactoryReset": {
+      "entryPoint": "BS_FactoryReset",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    },
+    "BS_EnableEvent": {
+      "entryPoint": "BS_EnableEvent",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" },
+        { "name": "callback", "type": "IntPtr" },
+        { "name": "userData", "type": "IntPtr" }
+      ]
+    },
+    "BS_DisableEvent": {
+      "entryPoint": "BS_DisableEvent",
+      "returnType": "int",
+      "parameters": [
+        { "name": "deviceHandle", "type": "int" }
+      ]
+    }
+  }
+}

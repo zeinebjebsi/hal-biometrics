@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Adapters.Anviz</RootNamespace>
+    <AssemblyName>HAL.Adapters.Anviz</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Contracts\HAL.Contracts.csproj" />
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+    <ProjectReference Include="..\HAL.Core\HAL.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="..\..\sdk\Anviz\tc-b_new_sdk.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

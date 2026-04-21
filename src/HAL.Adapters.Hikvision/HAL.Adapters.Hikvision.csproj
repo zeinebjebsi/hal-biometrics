@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>HAL.Adapters.Hikvision</RootNamespace>
+    <AssemblyName>HAL.Adapters.Hikvision</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Configuration\HAL.Configuration.csproj" />
+    <ProjectReference Include="..\HAL.Runtime\HAL.Runtime.csproj" />
+    <ProjectReference Include="..\HAL.Abstractions\HAL.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HAL.Contracts\HAL.Contracts.csproj" />
+    <ProjectReference Include="..\HAL.Core\HAL.Core.csproj" />
+    <ProjectReference Include="..\HAL.Kernel\HAL.Kernel.csproj" />
+  </ItemGroup>
+
+</Project>
+
